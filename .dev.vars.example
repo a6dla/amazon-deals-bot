@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local testing (npx wrangler dev).
+# Never commit the real values.
+TELEGRAM_TOKEN=123456:PASTE_YOUR_BOT_TOKEN
+WEBHOOK_SECRET=some-random-string
