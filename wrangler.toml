@@ -1,0 +1,22 @@
+# Cloudflare Worker config for amazon-deals-bot.
+# Deploy: npx wrangler deploy
+name = "amazon-bot"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Public URL of the worker, used by the mini app button in Telegram.
+# Change it to your own workers.dev subdomain after the first deploy.
+[vars]
+PUBLIC_URL = "https://amazon-bot.a46dla.workers.dev"
+MIN_DISCOUNT = "70"
+
+# Subscribers and alert de-duplication live in KV.
+# Create the namespace first: npx wrangler kv namespace create DEALS_KV
+# then paste the id it prints here.
+[[kv_namespaces]]
+binding = "DEALS_KV"
+id = "PASTE_YOUR_KV_NAMESPACE_ID"
+
+# Every 15 minutes: scan the categories and push 70%+ deals to subscribers.
+[triggers]
+crons = ["*/15 * * * *"]
